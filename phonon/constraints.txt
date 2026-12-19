@@ -1,0 +1,4 @@
+wyoming==1.12.0
+ptts==0.6.0
+numpy==2.5.5
+packaging==26.4

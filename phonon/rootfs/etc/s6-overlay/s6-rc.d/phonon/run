@@ -1,0 +1,40 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# ==============================================================================
+# Start Phonon Wyoming TTS service
+# ==============================================================================
+flags=()
+
+if [ "$(uname -m)" == "x86_64" ]; then
+    if ! grep -qw avx2 /proc/cpuinfo; then
+        bashio::exit.nok "Your CPU does not support AVX2, which the Phonon runtime (ptts) requires on x86_64. If Home Assistant runs in a virtual machine, change its CPU type to 'host'."
+    fi
+fi
+
+model="$(bashio::config 'model')"
+language="$(bashio::config 'language')"
+quantization="$(bashio::config 'quantization')"
+speech_speed="$(bashio::config 'speech_speed')"
+cpu_threads="$(bashio::config 'cpu_threads')"
+hf_token="$(bashio::config 'hf_token')"
+
+if [ -n "${hf_token}" ] && [ "${hf_token}" != "null" ]; then
+    export HF_TOKEN="${hf_token}"
+fi
+
+if bashio::config.true 'debug_logging'; then
+    flags+=('--debug')
+fi
+
+mkdir -p /data
+chown -R phonon:phonon /data
+
+exec s6-setuidgid phonon python3 -m wyoming_phonon \
+    --uri 'tcp://0.0.0.0:10200' \
+    --data-dir /data \
+    --model "${model}" \
+    --language "${language}" \
+    --quantization "${quantization}" \
+    --speech-speed "${speech_speed}" \
+    --cpu-threads "${cpu_threads}" "${flags[@]}"

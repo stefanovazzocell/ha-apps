@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wyoming-phonon"
+version = "0.1.0"
+description = "Wyoming protocol server for Gradium Phonon text-to-speech models"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "wyoming>=1.12.0,<2",
+    "ptts>=0.6.0,<1",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+zeroconf = [
+    "wyoming[zeroconf]>=1.12.0,<2",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[project.scripts]
+wyoming-phonon = "wyoming_phonon.__main__:run"
+
+[tool.setuptools.packages.find]
+include = ["wyoming_phonon*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

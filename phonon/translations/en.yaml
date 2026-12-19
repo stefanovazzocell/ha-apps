@@ -1,0 +1,50 @@
+---
+configuration:
+  model:
+    name: Model
+    description: |
+      Gradium Phonon text-to-speech model to use.
+
+      The default `phonon-31m-en` (English, ~31M params) and `gradium/phonon-voices`
+      are licensed under Apache 2.0 and download without authentication.
+      All `phonon-40m-*` models are licensed under CC BY-NC 4.0 (non-commercial)
+      and are gated on Hugging Face — you must accept their license on Hugging Face
+      and provide a read-only `hf_token` below. Missing model files are downloaded
+      once at startup into `/data` and then served strictly offline.
+  language:
+    name: Language
+    description: |
+      Default language code for synthesis (`auto` uses the model's primary
+      language, or `en` for `phonon-40m-multilingual`).
+  quantization:
+    name: Quantization
+    description: |
+      Model weight precision (`q8`, `q4k`, or `f32`). `q8` is the default
+      and works well on Raspberry Pi 5 and `amd64`. `q4k` is nearly
+      indistinguishable for Home Assistant announcements and is great for lower
+      RAM usage and faster synthesis on Raspberry Pi 4, while `f32` uses full
+      precision.
+  speech_speed:
+    name: Speech speed
+    description: >-
+      Speaking rate multiplier from 0.5 to 1.5 (1.0 = normal speed, > 1.0 =
+      faster, < 1.0 = slower).
+  hf_token:
+    name: Hugging Face token
+    description: >-
+      Optional read-only Hugging Face access token. Only required for gated
+      `phonon-40m-*` models (CC BY-NC 4.0) after accepting their license on
+      Hugging Face. Not needed for the default `phonon-31m-en` model.
+  cpu_threads:
+    name: CPU threads
+    description: >-
+      Number of CPU threads used by the Phonon runtime (0 = automatic).
+      Setting 2–4 on a Raspberry Pi 4/5 can balance synthesis speed and leave
+      headroom for Home Assistant Core.
+  debug_logging:
+    name: Debug logging
+    description: >-
+      Print DEBUG level messages, including synthesis timing and streaming chunk
+      details, to the app log.
+network:
+  10200/tcp: Phonon Wyoming Protocol

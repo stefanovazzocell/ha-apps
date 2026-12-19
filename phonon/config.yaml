@@ -1,0 +1,36 @@
+---
+version: "0.1.0"
+slug: phonon
+name: Phonon Text-to-Speech
+description: Fast, streaming on-device text-to-speech with Gradium Phonon
+url: https://github.com/stefanovazzocell/ha-apps
+arch:
+  - amd64
+  - aarch64
+init: false
+discovery:
+  - wyoming
+backup_exclude:
+  - "phonon-*"
+  - "voices"
+  - ".cache"
+options:
+  model: phonon-31m-en
+  language: auto
+  quantization: q8
+  speech_speed: 1.0
+  hf_token: ""
+  cpu_threads: 0
+  debug_logging: false
+schema:
+  model: list(phonon-31m-en|phonon-40m-multilingual|phonon-40m-en|phonon-40m-fr|phonon-40m-de|phonon-40m-es|phonon-40m-pt|phonon-40m-ar|phonon-40m-nl|phonon-40m-fi|phonon-40m-hi|phonon-40m-it|phonon-40m-ja|phonon-40m-ko|phonon-40m-no|phonon-40m-pl|phonon-40m-sv)
+  language: list(auto|en|fr|de|es|pt|ar|nl|fi|hi|it|ja|ko|no|pl|sv)
+  quantization: list(q8|q4k|f32)
+  speech_speed: float(0.5,1.5)
+  hf_token: password?
+  cpu_threads: int(0,16)
+  debug_logging: bool
+ports:
+  "10200/tcp": null
+homeassistant: 2023.8.0
+image: ghcr.io/stefanovazzocell/ha-apps-phonon
